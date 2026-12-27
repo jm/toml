@@ -42,6 +42,16 @@ class TestGenerator < MiniTest::Test
 
   end
 
+  def test_empty_arrays
+    doc = {"empty" => [], "nested" => [[], [1]]}
+    body = TOML::Generator.new(doc).body
+    assert_equal doc, TOML.load(body)
+  end
+
+  def test_mixed_array_types
+    assert_raises(RuntimeError) { TOML::Generator.new({"mixed" => [1, "two"]}) }
+  end
+
   def test_generator
     doc = @doc.clone
     body = TOML::Generator.new(doc).body
